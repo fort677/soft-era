@@ -11,11 +11,11 @@ It gives general information, not medical advice.
 ## Turn on Google login
 
 1. At console.firebase.google.com, create a new project. Keep it separate from any project other people's accounts can read.
-2. **Authentication → Get started → Sign-in method:** enable **Google**. Enable **Email/Password** too as a backup way in.
+2. **Authentication → Get started → Sign-in method:** enable **Google**. For a backup way in, also enable **Email/Password** and set `SOFTERA_EMAIL = true` in `config.js`.
 3. **Authentication → Settings → Authorized domains:** add `YOUR-USERNAME.github.io`.
 4. **Firestore Database → Create database → production mode.** On the **Rules** tab, paste all of `firestore.rules` and publish.
 5. **Project settings → Your apps → Web (`</>`):** register an app and copy the `firebaseConfig` values.
-6. In `config.js`, replace `null` with that `{ ... }` object.
+6. In `config.js`, put those values in `SOFTERA_FIREBASE`.
 
 The `apiKey` is not a password. The rules are what keep each person's entries to themselves. The project's owner can still see the database in the Firebase console.
 
